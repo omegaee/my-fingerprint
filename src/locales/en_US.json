@@ -119,6 +119,7 @@
       "languages": "Browser Language",
       "hardwareConcurrency": "Number of logical processors",
       "size": "Screen Size",
+      "refreshRate": "Screen Refresh Rate",
       "depth": "Screen Color Depth",
       "timezone": "Timezone",
       "canvas": "Canvas Fingerprint",
@@ -153,6 +154,7 @@
       ],
       "hardwareConcurrency": "Number of logical processors.",
       "size": "Screen Size.",
+      "refreshRate": "Limits requestAnimationFrame callback frequency to disguise the refresh rate. This cannot increase the device's actual frame rate; callbacks remain limited by the device when the target is higher.",
       "depth": "Screen Color Depth.",
       "timezone": [
         "Browser timezone, [more timezones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)",

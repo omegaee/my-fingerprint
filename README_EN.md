@@ -94,7 +94,7 @@ A lightweight, zero-disruption browser extension built on Manifest V3.
 - Language and timezone
 - Graphics driver info
 - UserAgent series
-- Screen size and resolution
+- Screen size, resolution, and refresh rate
 
 ## 🧰 Installation <a id="installation"></a>
 

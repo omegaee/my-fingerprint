@@ -119,6 +119,7 @@
       "languages": "浏览器语言",
       "hardwareConcurrency": "逻辑处理器数量",
       "size": "屏幕尺寸",
+      "refreshRate": "屏幕刷新率",
       "depth": "屏幕色彩深度",
       "timezone": "时区",
       "canvas": "Canvas指纹",
@@ -153,6 +154,7 @@
       ],
       "hardwareConcurrency": "逻辑处理器数量",
       "size": "屏幕尺寸",
+      "refreshRate": "通过限制 requestAnimationFrame 回调频率伪装刷新率。设置值不会提高设备实际帧率。高于设备实际刷新率时，回调频率仍受设备限制。",
       "depth": "屏幕颜色深度",
       "timezone": [
         "浏览器时区，[更多时区](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)",

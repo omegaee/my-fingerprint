@@ -39,6 +39,7 @@ export const genDefaultLocalStorage = (): LocalStorage => {
         },
         screen: {
           size: { type: HookType.default },
+          refreshRate: { type: HookType.default },
           depth: { type: HookType.default },
         },
         normal: {

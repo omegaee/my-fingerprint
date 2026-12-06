@@ -50,6 +50,9 @@
         "depth": {
           "type": 0
         },
+        "refreshRate": {
+          "type": 0
+        },
         "size": {
           "type": 0
         }

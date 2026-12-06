@@ -10,6 +10,7 @@ import {
 } from './utils';
 import { longOffsetToMs, createLongOffsetFormatter } from '@/utils/timezone';
 import { base64ToUint8Array } from '@/utils/array';
+import { createRefreshRateScheduler } from './refresh-rate';
 
 export const hookTasks: HookTask[] = [
   /**
@@ -261,7 +262,7 @@ export const hookTasks: HookTask[] = [
    */
   {
     condition: ({ conf, isDefault }) => !isDefault(Object.values(conf.fp.screen)),
-    onEnable: ({ win, conf, useDisownKeys, useHookMode, useGetterProxy }) => {
+    onEnable: ({ win, conf, useDisownKeys, useHookMode, useGetterProxy, useProxy }) => {
       if (!win) return;
 
       const fps = conf.fp.screen;
@@ -316,6 +317,33 @@ export const hookTasks: HookTask[] = [
               }
             }
           })
+        }
+      }
+
+      /* Screen Refresh Rate */
+      {
+        const refreshRate = useHookMode(fps.refreshRate).value;
+        if (refreshRate != null && Number.isFinite(refreshRate) && refreshRate > 0) {
+          const scheduler = createRefreshRateScheduler(win, refreshRate);
+
+          useProxy(win, 'requestAnimationFrame', {
+            apply(target, thisArg, args: Parameters<Window['requestAnimationFrame']>) {
+              if (thisArg !== win || typeof args[0] !== 'function') {
+                return Reflect.apply(target, thisArg, args);
+              }
+
+              notify('weak.refreshRate');
+              return scheduler.requestAnimationFrame(args[0]);
+            }
+          });
+
+          useProxy(win, 'cancelAnimationFrame', {
+            apply(target, thisArg, args: Parameters<Window['cancelAnimationFrame']>) {
+              if (thisArg !== win) return Reflect.apply(target, thisArg, args);
+
+              scheduler.cancelAnimationFrame(args[0]);
+            }
+          });
         }
       }
 

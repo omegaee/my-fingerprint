@@ -66,6 +66,7 @@ type HookFingerprint = {
   }
   screen: {
     size: DefaultHookMode | RandomHookMode | ValueHookMode<ScreenSize>
+    refreshRate: DefaultHookMode | ValueHookMode<number>
     depth: DefaultHookMode | RandomHookMode | ValueHookMode<ScreenDepth>
   }
   normal: {

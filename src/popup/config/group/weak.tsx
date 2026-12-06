@@ -100,6 +100,26 @@ export const WeakFpConfigGroup = memo(() => {
       </HookModeCard>
     </HookModeProvider>
 
+    {/* screen refresh rate */}
+    <HookModeProvider obj={fp.screen} name='refreshRate'>
+      <HookModeCard color='warning' tags={unstableTag}>
+        <HookModeSelector types={valueTypes} defaultValue={60} />
+        <HookModeCustom>{({ value, setValue }) => (
+          <Form.Item label='Hz'>
+            <InputNumber
+              min={1}
+              max={360}
+              step={0.01}
+              precision={2}
+              placeholder='60'
+              value={value}
+              onChange={(v) => setValue(v ?? undefined)}
+            />
+          </Form.Item>
+        )}</HookModeCustom>
+      </HookModeCard>
+    </HookModeProvider>
+
     {/* screen colorDepth */}
     <HookModeProvider obj={fp.screen} name='depth'>
       <HookModeCard color='error' tags={deprecatedTag}>

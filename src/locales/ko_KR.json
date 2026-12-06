@@ -119,6 +119,7 @@
       "languages": "브라우저 언어",
       "hardwareConcurrency": "논리 프로세서 수",
       "size": "화면 크기",
+      "refreshRate": "화면 새로 고침 빈도",
       "depth": "화면 색상 심도",
       "timezone": "시간대",
       "canvas": "Canvas 핑거프린트",
@@ -153,6 +154,7 @@
       ],
       "hardwareConcurrency": "논리 프로세서 수.",
       "size": "화면 크기.",
+      "refreshRate": "새로 고침 빈도를 위장하기 위해 requestAnimationFrame 콜백 빈도를 제한합니다. 이는 장치의 실제 프레임 속도를 증가시킬 수 없습니다. 타겟이 더 높을 때 콜백은 기기에 의해 제한됩니다.",
       "depth": "화면 색상 심도.",
       "timezone": [
         "브라우저 시간대, [더 많은 시간대](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)",
