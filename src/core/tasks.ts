@@ -328,7 +328,8 @@ export const hookTasks: HookTask[] = [
 
           useProxy(win, 'requestAnimationFrame', {
             apply(target, thisArg, args: Parameters<Window['requestAnimationFrame']>) {
-              if (thisArg !== win || typeof args[0] !== 'function') {
+              // Bare global calls (requestAnimationFrame(...)) have an undefined thisArg.
+              if ((thisArg !== undefined && thisArg !== win) || typeof args[0] !== 'function') {
                 return Reflect.apply(target, thisArg, args);
               }
 
@@ -339,7 +340,10 @@ export const hookTasks: HookTask[] = [
 
           useProxy(win, 'cancelAnimationFrame', {
             apply(target, thisArg, args: Parameters<Window['cancelAnimationFrame']>) {
-              if (thisArg !== win) return Reflect.apply(target, thisArg, args);
+              // Bare global calls (cancelAnimationFrame(...)) also have an undefined thisArg.
+              if (thisArg !== undefined && thisArg !== win) {
+                return Reflect.apply(target, thisArg, args);
+              }
 
               scheduler.cancelAnimationFrame(args[0]);
             }
