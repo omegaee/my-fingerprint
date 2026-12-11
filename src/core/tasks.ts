@@ -10,7 +10,7 @@ import {
 } from './utils';
 import { longOffsetToMs, createLongOffsetFormatter } from '@/utils/timezone';
 import { base64ToUint8Array } from '@/utils/array';
-import { createRefreshRateScheduler } from './refresh-rate';
+import { isWindowCallReceiver, createRefreshRateScheduler } from './refresh-rate';
 
 export const hookTasks: HookTask[] = [
   /**
@@ -328,8 +328,7 @@ export const hookTasks: HookTask[] = [
 
           useProxy(win, 'requestAnimationFrame', {
             apply(target, thisArg, args: Parameters<Window['requestAnimationFrame']>) {
-              // Bare global calls (requestAnimationFrame(...)) have an undefined thisArg.
-              if ((thisArg !== undefined && thisArg !== win) || typeof args[0] !== 'function') {
+              if (!isWindowCallReceiver(thisArg, win) || typeof args[0] !== 'function') {
                 return Reflect.apply(target, thisArg, args);
               }
 
@@ -340,8 +339,7 @@ export const hookTasks: HookTask[] = [
 
           useProxy(win, 'cancelAnimationFrame', {
             apply(target, thisArg, args: Parameters<Window['cancelAnimationFrame']>) {
-              // Bare global calls (cancelAnimationFrame(...)) also have an undefined thisArg.
-              if (thisArg !== undefined && thisArg !== win) {
+              if (!isWindowCallReceiver(thisArg, win)) {
                 return Reflect.apply(target, thisArg, args);
               }
 

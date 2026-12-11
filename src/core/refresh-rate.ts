@@ -1,4 +1,12 @@
 /**
+ * A global identifier call such as requestAnimationFrame(fn) has an undefined
+ * receiver, while window.requestAnimationFrame(fn) has the Window receiver.
+ */
+export function isWindowCallReceiver(thisArg: unknown, win: Window): boolean {
+  return thisArg === undefined || thisArg === win;
+}
+
+/**
  * Schedules Window.requestAnimationFrame callbacks at a configured cadence.
  * Native RAF remains the clock source so callbacks stay synchronized with
  * rendering; the callback timestamp advances by the configured interval so
