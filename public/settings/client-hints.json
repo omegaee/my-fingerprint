@@ -1,41 +1,6 @@
 {
   "chromium": [
     {
-      "key": "Chrome/140 MacOS/15.3.1 arm64",
-      "title": "Chrome/140 MacOS/15.3.1 arm64",
-      "ua": {
-        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
-        "appVersion": "5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
-        "platform": "MacIntel"
-      },
-      "uaData": {
-        "arch": "arm",
-        "bitness": "64",
-        "mobile": false,
-        "model": "",
-        "platform": "macOS",
-        "platformVersion": "15.3.1",
-        "formFactors": [
-          "Desktop"
-        ],
-        "uaFullVersion": "140.0.7339.81",
-        "versions": [
-          {
-            "brand": "Google Chrome",
-            "version": "140.0.7339.81"
-          },
-          {
-            "brand": "Not?A_Brand",
-            "version": "8.0.0.0"
-          },
-          {
-            "brand": "Chromium",
-            "version": "140.0.7339.81"
-          }
-        ]
-      }
-    },
-    {
       "key": "Chrome/140 Windows/10 arm64",
       "title": "Chrome/140 Windows/10 arm64",
       "ua": {
@@ -66,41 +31,6 @@
           {
             "brand": "Chromium",
             "version": "140.0.7339.81"
-          }
-        ]
-      }
-    },
-    {
-      "key": "Chrome/140 Android/14 Pixel 8 Pro",
-      "title": "Chrome/140 Android/14 Pixel 8 Pro",
-      "ua": {
-        "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36",
-        "appVersion": "5.0 (Linux; Android 14; Pixel 8 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36",
-        "platform": "Linux arm64"
-      },
-      "uaData": {
-        "arch": "arm",
-        "bitness": "64",
-        "mobile": true,
-        "model": "Pixel 8 Pro",
-        "platform": "Android",
-        "platformVersion": "14",
-        "formFactors": [
-          "Mobile"
-        ],
-        "uaFullVersion": "140.0.7275.100",
-        "versions": [
-          {
-            "brand": "Google Chrome",
-            "version": "140.0.7275.100"
-          },
-          {
-            "brand": "Not?A_Brand",
-            "version": "99.0.0.0"
-          },
-          {
-            "brand": "Chromium",
-            "version": "140.0.7275.100"
           }
         ]
       }
@@ -141,76 +71,6 @@
       }
     },
     {
-      "key": "Chrome/135 MacOS/14.4 Intel",
-      "title": "Chrome/135 MacOS/14.4 Intel",
-      "ua": {
-        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36",
-        "appVersion": "5.0 (Macintosh; Intel Mac OS X 10_14_4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36",
-        "platform": "MacIntel"
-      },
-      "uaData": {
-        "arch": "x86",
-        "bitness": "64",
-        "mobile": false,
-        "model": "",
-        "platform": "macOS",
-        "platformVersion": "14.4",
-        "formFactors": [
-          "Desktop"
-        ],
-        "uaFullVersion": "135.0.5672.63",
-        "versions": [
-          {
-            "brand": "Google Chrome",
-            "version": "135.0.5672.63"
-          },
-          {
-            "brand": "Not?A_Brand",
-            "version": "99.0.0.0"
-          },
-          {
-            "brand": "Chromium",
-            "version": "135.0.5672.63"
-          }
-        ]
-      }
-    },
-    {
-      "key": "Chrome/133 Linux/6.5 x64",
-      "title": "Chrome/133 Linux/6.5 x64",
-      "ua": {
-        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36",
-        "appVersion": "5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36",
-        "platform": "Linux x86_64"
-      },
-      "uaData": {
-        "arch": "x86",
-        "bitness": "64",
-        "mobile": false,
-        "model": "",
-        "platform": "Linux",
-        "platformVersion": "6.5.0",
-        "formFactors": [
-          "Desktop"
-        ],
-        "uaFullVersion": "133.0.5612.87",
-        "versions": [
-          {
-            "brand": "Google Chrome",
-            "version": "133.0.5612.87"
-          },
-          {
-            "brand": "Not?A_Brand",
-            "version": "99.0.0.0"
-          },
-          {
-            "brand": "Chromium",
-            "version": "133.0.5612.87"
-          }
-        ]
-      }
-    },
-    {
       "key": "Chrome/132 Windows/10 x64",
       "title": "Chrome/132 Windows/10 x64",
       "ua": {
@@ -241,76 +101,6 @@
           {
             "brand": "Chromium",
             "version": "132.0.5600.71"
-          }
-        ]
-      }
-    },
-    {
-      "key": "Chrome/130 Android/13 Galaxy S23 Ultra",
-      "title": "Chrome/130 Android/13 Galaxy S23 Ultra",
-      "ua": {
-        "userAgent": "Mozilla/5.0 (Linux; Android 13; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36",
-        "appVersion": "5.0 (Linux; Android 13; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36",
-        "platform": "Linux arm64"
-      },
-      "uaData": {
-        "arch": "arm",
-        "bitness": "64",
-        "mobile": true,
-        "model": "SM-S918B",
-        "platform": "Android",
-        "platformVersion": "13",
-        "formFactors": [
-          "Mobile"
-        ],
-        "uaFullVersion": "130.0.5481.100",
-        "versions": [
-          {
-            "brand": "Google Chrome",
-            "version": "130.0.5481.100"
-          },
-          {
-            "brand": "Not?A_Brand",
-            "version": "99.0.0.0"
-          },
-          {
-            "brand": "Chromium",
-            "version": "130.0.5481.100"
-          }
-        ]
-      }
-    },
-    {
-      "key": "Chrome/129 MacOS/13.6 arm64",
-      "title": "Chrome/129 MacOS/13.6 arm64",
-      "ua": {
-        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_13_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36",
-        "appVersion": "5.0 (Macintosh; Intel Mac OS X 10_13_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36",
-        "platform": "MacIntel"
-      },
-      "uaData": {
-        "arch": "arm",
-        "bitness": "64",
-        "mobile": false,
-        "model": "",
-        "platform": "macOS",
-        "platformVersion": "13.6",
-        "formFactors": [
-          "Desktop"
-        ],
-        "uaFullVersion": "129.0.5450.90",
-        "versions": [
-          {
-            "brand": "Google Chrome",
-            "version": "129.0.5450.90"
-          },
-          {
-            "brand": "Not?A_Brand",
-            "version": "99.0.0.0"
-          },
-          {
-            "brand": "Chromium",
-            "version": "129.0.5450.90"
           }
         ]
       }
@@ -351,6 +141,181 @@
       }
     },
     {
+      "key": "Chrome/140 MacOS/15.3.1 arm64",
+      "title": "Chrome/140 MacOS/15.3.1 arm64",
+      "ua": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
+        "appVersion": "5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
+        "platform": "MacIntel"
+      },
+      "uaData": {
+        "arch": "arm",
+        "bitness": "64",
+        "mobile": false,
+        "model": "",
+        "platform": "macOS",
+        "platformVersion": "15.3.1",
+        "formFactors": [
+          "Desktop"
+        ],
+        "uaFullVersion": "140.0.7339.81",
+        "versions": [
+          {
+            "brand": "Google Chrome",
+            "version": "140.0.7339.81"
+          },
+          {
+            "brand": "Not?A_Brand",
+            "version": "8.0.0.0"
+          },
+          {
+            "brand": "Chromium",
+            "version": "140.0.7339.81"
+          }
+        ]
+      }
+    },
+    {
+      "key": "Chrome/135 MacOS/14.4 Intel",
+      "title": "Chrome/135 MacOS/14.4 Intel",
+      "ua": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36",
+        "appVersion": "5.0 (Macintosh; Intel Mac OS X 10_14_4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36",
+        "platform": "MacIntel"
+      },
+      "uaData": {
+        "arch": "x86",
+        "bitness": "64",
+        "mobile": false,
+        "model": "",
+        "platform": "macOS",
+        "platformVersion": "14.4",
+        "formFactors": [
+          "Desktop"
+        ],
+        "uaFullVersion": "135.0.5672.63",
+        "versions": [
+          {
+            "brand": "Google Chrome",
+            "version": "135.0.5672.63"
+          },
+          {
+            "brand": "Not?A_Brand",
+            "version": "99.0.0.0"
+          },
+          {
+            "brand": "Chromium",
+            "version": "135.0.5672.63"
+          }
+        ]
+      }
+    },
+    {
+      "key": "Chrome/129 MacOS/13.6 arm64",
+      "title": "Chrome/129 MacOS/13.6 arm64",
+      "ua": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_13_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36",
+        "appVersion": "5.0 (Macintosh; Intel Mac OS X 10_13_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36",
+        "platform": "MacIntel"
+      },
+      "uaData": {
+        "arch": "arm",
+        "bitness": "64",
+        "mobile": false,
+        "model": "",
+        "platform": "macOS",
+        "platformVersion": "13.6",
+        "formFactors": [
+          "Desktop"
+        ],
+        "uaFullVersion": "129.0.5450.90",
+        "versions": [
+          {
+            "brand": "Google Chrome",
+            "version": "129.0.5450.90"
+          },
+          {
+            "brand": "Not?A_Brand",
+            "version": "99.0.0.0"
+          },
+          {
+            "brand": "Chromium",
+            "version": "129.0.5450.90"
+          }
+        ]
+      }
+    },
+    {
+      "key": "Chrome/140 Android/14 Pixel 8 Pro",
+      "title": "Chrome/140 Android/14 Pixel 8 Pro",
+      "ua": {
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36",
+        "appVersion": "5.0 (Linux; Android 14; Pixel 8 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36",
+        "platform": "Linux arm64"
+      },
+      "uaData": {
+        "arch": "arm",
+        "bitness": "64",
+        "mobile": true,
+        "model": "Pixel 8 Pro",
+        "platform": "Android",
+        "platformVersion": "14",
+        "formFactors": [
+          "Mobile"
+        ],
+        "uaFullVersion": "140.0.7275.100",
+        "versions": [
+          {
+            "brand": "Google Chrome",
+            "version": "140.0.7275.100"
+          },
+          {
+            "brand": "Not?A_Brand",
+            "version": "99.0.0.0"
+          },
+          {
+            "brand": "Chromium",
+            "version": "140.0.7275.100"
+          }
+        ]
+      }
+    },
+    {
+      "key": "Chrome/130 Android/13 Galaxy S23 Ultra",
+      "title": "Chrome/130 Android/13 Galaxy S23 Ultra",
+      "ua": {
+        "userAgent": "Mozilla/5.0 (Linux; Android 13; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36",
+        "appVersion": "5.0 (Linux; Android 13; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36",
+        "platform": "Linux arm64"
+      },
+      "uaData": {
+        "arch": "arm",
+        "bitness": "64",
+        "mobile": true,
+        "model": "SM-S918B",
+        "platform": "Android",
+        "platformVersion": "13",
+        "formFactors": [
+          "Mobile"
+        ],
+        "uaFullVersion": "130.0.5481.100",
+        "versions": [
+          {
+            "brand": "Google Chrome",
+            "version": "130.0.5481.100"
+          },
+          {
+            "brand": "Not?A_Brand",
+            "version": "99.0.0.0"
+          },
+          {
+            "brand": "Chromium",
+            "version": "130.0.5481.100"
+          }
+        ]
+      }
+    },
+    {
       "key": "Chrome/124 Android/12 Xiaomi 13",
       "title": "Chrome/124 Android/12 Xiaomi 13",
       "ua": {
@@ -381,6 +346,41 @@
           {
             "brand": "Chromium",
             "version": "124.0.5367.92"
+          }
+        ]
+      }
+    },
+    {
+      "key": "Chrome/133 Linux/6.5 x64",
+      "title": "Chrome/133 Linux/6.5 x64",
+      "ua": {
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36",
+        "appVersion": "5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36",
+        "platform": "Linux x86_64"
+      },
+      "uaData": {
+        "arch": "x86",
+        "bitness": "64",
+        "mobile": false,
+        "model": "",
+        "platform": "Linux",
+        "platformVersion": "6.5.0",
+        "formFactors": [
+          "Desktop"
+        ],
+        "uaFullVersion": "133.0.5612.87",
+        "versions": [
+          {
+            "brand": "Google Chrome",
+            "version": "133.0.5612.87"
+          },
+          {
+            "brand": "Not?A_Brand",
+            "version": "99.0.0.0"
+          },
+          {
+            "brand": "Chromium",
+            "version": "133.0.5612.87"
           }
         ]
       }
