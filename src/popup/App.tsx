@@ -23,6 +23,8 @@ function Application() {
   const [hostname, setHostname] = useState<string>()
   const [domainMode, setDomainMode] = useState<'none' | 'self' | 'sub'>('none')
   const [hasNewVersion, setHasNewVersion] = useState(false)
+  const [hasAllUrlsPermission, setHasAllUrlsPermission] = useState<boolean | null>(null)
+  const [requestingAllUrls, setRequestingAllUrls] = useState(false)
 
   const [messageApi, contextHolder] = message.useMessage();
 
@@ -33,9 +35,73 @@ function Application() {
   const isShowConfigBadge = !config?.action.fastInject;
   const policyMode = policies?.isBlacklistMode ? 'blacklist' : 'whitelist';
 
+  // Treat the extension as disabled until the required host permission is confirmed.
+  const isExtensionEnabled = hasAllUrlsPermission === true && config?.enable === true;
+
   useEffect(() => {
     loadStorage();
   }, [])
+
+  // A required host permission can still be withheld by browser site-access
+  // settings. Check it whenever the popup opens.
+  useEffect(() => {
+    void chrome.permissions.contains({ origins: ['<all_urls>'] })
+      .then(setHasAllUrlsPermission)
+      .catch((e) => {
+        setHasAllUrlsPermission(false)
+      })
+  }, [])
+
+  // Do not leave the extension logically enabled while it cannot access sites.
+  useEffect(() => {
+    if (hasAllUrlsPermission !== false || !config?.enable) return;
+    config.enable = false
+    saveConfig()
+  }, [hasAllUrlsPermission, config?.enable, saveConfig])
+
+  const switchEnable = () => {
+    if (!config || hasAllUrlsPermission === null || requestingAllUrls) return;
+
+    // With permission available, the existing switch behaves as before.
+    if (hasAllUrlsPermission) {
+      config.enable = !config.enable
+      saveConfig()
+      return
+    }
+
+    // Missing host permission: request it directly from this button click,
+    // before awaiting anything, to preserve the browser's user gesture.
+    let request: Promise<boolean>
+    try {
+      request = chrome.permissions.request({ origins: ['<all_urls>'] })
+    } catch (e) {
+      messageApi.error(t('tip.permission.all-sites-denied'))
+      return
+    }
+
+    setRequestingAllUrls(true)
+    void request
+      .then(async () => {
+        const hasAccess = await chrome.permissions.contains({ origins: ['<all_urls>'] })
+        setHasAllUrlsPermission(hasAccess)
+
+        if (hasAccess) {
+          config.enable = true
+          saveConfig()
+        } else {
+          config.enable = false
+          saveConfig()
+          messageApi.warning(t('tip.permission.all-sites-denied'))
+        }
+      })
+      .catch((e) => {
+        setHasAllUrlsPermission(false)
+        config.enable = false
+        saveConfig()
+        messageApi.error(t('tip.permission.all-sites-denied'))
+      })
+      .finally(() => setRequestingAllUrls(false))
+  }
 
   useEffect(() => {
     const level = config?.prefs?.logLevel;
@@ -77,12 +143,6 @@ function Application() {
       setDomainMode('none')
     }
   }, [version, policies, hostname])
-
-  const switchEnable = () => {
-    if (!config) return;
-    config.enable = !config.enable
-    saveConfig()
-  }
 
   const switchSiteList = () => {
     if (!policies || !hostname) return;
@@ -182,15 +242,17 @@ function Application() {
         {/* 插件开关 - 固定宽度 */}
         <section className="shrink-0 flex flex-col items-center gap-1">
           <Button
-            type={config?.enable ? 'primary' : 'default'}
+            type={isExtensionEnabled ? 'primary' : 'default'}
             className="font-bold truncate w-20"
-            title={config?.enable ? t('g.enabled') : t('g.disabled')}
+            title={isExtensionEnabled ? t('g.enabled') : t('g.disabled')}
+            disabled={!config || hasAllUrlsPermission === null || requestingAllUrls}
+            loading={requestingAllUrls}
             onClick={switchEnable}>
             <span className="truncate">
-              {config?.enable ? t('g.enabled') : t('g.disabled')}
+              {isExtensionEnabled ? t('g.enabled') : t('g.disabled')}
             </span>
           </Button>
-          <Typography.Text className="text-[13px]">{config?.enable ? t('e.enabled') : t('e.disabled')}</Typography.Text>
+          <Typography.Text className="text-[13px]">{isExtensionEnabled ? t('e.enabled') : t('e.disabled')}</Typography.Text>
         </section>
       </section>
 

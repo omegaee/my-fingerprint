@@ -235,7 +235,8 @@
     },
     "permission": {
       "not-required": "无需授权",
-      "remove": "是否取消对应的权限"
+      "remove": "是否取消对应的权限",
+      "all-sites-denied": "未能获得所有网站的访问权限。你也可以在扩展程序的网站访问设置中手动开启。"
     },
     "config": {
       "import-ok": "配置导入成功",
