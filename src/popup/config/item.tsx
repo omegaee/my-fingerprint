@@ -58,7 +58,7 @@ export const ConfigDesc = ({ desc, tags }: {
     {tags?.length && <>
       <div className="flex items-center justify-center gap-2">
         {tags.map(tag => <Tag key={tag}
-          className="mr-0"
+          className="me-0"
           bordered={false}
           color={(tagColors as any)[tag]}>
           {t('tag.' + tag)}

@@ -13,7 +13,7 @@ function MainApp() {
     prefs.initLanguage()
   }, [])
 
-  return <ConfigProvider theme={prefs.getThemeConfig()}>
+  return <ConfigProvider theme={prefs.getThemeConfig()} direction={prefs.language === 'ar-EG' ? 'rtl' : 'ltr'}>
     <App>
       <Application />
     </App>

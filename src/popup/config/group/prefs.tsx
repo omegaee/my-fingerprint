@@ -21,6 +21,10 @@ const LANG_OPTIONS = [
   {
     label: '한국어',
     value: 'ko-KR'
+  },
+  {
+    label: 'العربية',
+    value: 'ar-EG'
   }
 ]
 

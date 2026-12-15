@@ -45,7 +45,7 @@ export const NoticePanel = ({ tab }: NoticePanelProps) => {
   }, [tab?.id])
 
   return <div className='relative h-full flex flex-col'>
-    <div className="absolute right-1 z-10">
+    <div className="absolute end-1 z-10">
       <TipIcon.Question placement='bottomRight' content={<Md>{t('desc.record', { joinArrays: '\n\n' })}</Md>} />
     </div>
     <Tabs

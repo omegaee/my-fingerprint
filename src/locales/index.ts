@@ -3,6 +3,7 @@ import { initReactI18next } from 'react-i18next';
 import enUS from './en_US.json';
 import zhCN from './zh_CN.json';
 import koKR from './ko_KR.json';
+import arEG from './ar_EG.json';
 
 const resources = {
 	'en-US': {
@@ -13,6 +14,9 @@ const resources = {
 	},
 	'ko-KR': {
 		translation: koKR,
+	},
+	'ar-EG': {
+		translation: arEG,
 	},
 };
 
