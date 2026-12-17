@@ -235,7 +235,8 @@
     },
     "permission": {
       "not-required": "No permission required",
-      "remove": "Remove this permission?"
+      "remove": "Remove this permission?",
+      "all-sites-denied": "Access to all websites was not granted. You can enable it in the extension's site access settings."
     },
     "config": {
       "import-ok": "Config imported successfully",

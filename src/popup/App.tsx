@@ -16,6 +16,7 @@ import PoliciesView from "./policies";
 
 import { logManager } from '@/utils/log';
 import { IpModulePanel } from "./ip";
+import { useAsyncApi, useAsyncValue } from "@/utils/hooks";
 
 function Application() {
   const [t, i18n] = useTranslation()
@@ -36,6 +37,46 @@ function Application() {
   useEffect(() => {
     loadStorage();
   }, [])
+
+  const {
+    value: isAllUrls,
+    refresh: reIsAllUrls,
+    isPending: isChecking,
+  } = useAsyncValue(async () => {
+    return chrome.permissions
+      .contains({ origins: ['<all_urls>'] })
+      .catch(() => false)
+  }, [])
+
+  const {
+    api: requestAllUrls,
+    isPending: isRequesting,
+  } = useAsyncApi(async () => {
+    if (!config) return Promise.reject()
+    return chrome.permissions
+      .request({ origins: ['<all_urls>'] })
+      .finally(() => reIsAllUrls())
+  }, [config, version])
+
+  // Do not leave the extension logically enabled while it cannot access sites.
+  useEffect(() => {
+    if (isAllUrls === false && config?.enable) {
+      config.enable = false
+      saveConfig()
+    }
+  }, [isAllUrls, config])
+
+  const switchEnable = async () => {
+    if (!config || isAllUrls == null || isRequesting) return;
+    if (!isAllUrls) {
+      if (!await requestAllUrls()) {
+        messageApi.error(t('tip.permission.all-sites-denied'))
+        return
+      }
+    }
+    config.enable = !config.enable
+    saveConfig()
+  }
 
   useEffect(() => {
     const level = config?.prefs?.logLevel;
@@ -77,12 +118,6 @@ function Application() {
       setDomainMode('none')
     }
   }, [version, policies, hostname])
-
-  const switchEnable = () => {
-    if (!config) return;
-    config.enable = !config.enable
-    saveConfig()
-  }
 
   const switchSiteList = () => {
     if (!policies || !hostname) return;
@@ -138,6 +173,8 @@ function Application() {
     ].map((item, index) => ({ ...item, key: String(index) }))
   }, [i18n.language, tab, isShowConfigBadge])
 
+  const isEnabled = config?.enable === true;
+
   return (
     <Layout className="overflow-y-auto no-scrollbar p-2 w-80 flex flex-col">
       {contextHolder}
@@ -182,15 +219,17 @@ function Application() {
         {/* 插件开关 - 固定宽度 */}
         <section className="shrink-0 flex flex-col items-center gap-1">
           <Button
-            type={config?.enable ? 'primary' : 'default'}
+            type={isEnabled ? 'primary' : 'default'}
             className="font-bold truncate w-20"
-            title={config?.enable ? t('g.enabled') : t('g.disabled')}
+            title={isEnabled ? t('g.enabled') : t('g.disabled')}
+            disabled={!config}
+            loading={isRequesting || isChecking}
             onClick={switchEnable}>
             <span className="truncate">
-              {config?.enable ? t('g.enabled') : t('g.disabled')}
+              {isEnabled ? t('g.enabled') : t('g.disabled')}
             </span>
           </Button>
-          <Typography.Text className="text-[13px]">{config?.enable ? t('e.enabled') : t('e.disabled')}</Typography.Text>
+          <Typography.Text className="text-[13px]">{isEnabled ? t('e.enabled') : t('e.disabled')}</Typography.Text>
         </section>
       </section>
 
