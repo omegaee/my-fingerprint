@@ -16,6 +16,7 @@ import PoliciesView from "./policies";
 
 import { logManager } from '@/utils/log';
 import { IpModulePanel } from "./ip";
+import { useAsyncApi, useAsyncValue } from "@/utils/hooks";
 
 function Application() {
   const [t, i18n] = useTranslation()
@@ -23,8 +24,6 @@ function Application() {
   const [hostname, setHostname] = useState<string>()
   const [domainMode, setDomainMode] = useState<'none' | 'self' | 'sub'>('none')
   const [hasNewVersion, setHasNewVersion] = useState(false)
-  const [hasAllUrlsPermission, setHasAllUrlsPermission] = useState<boolean | null>(null)
-  const [requestingAllUrls, setRequestingAllUrls] = useState(false)
 
   const [messageApi, contextHolder] = message.useMessage();
 
@@ -35,72 +34,48 @@ function Application() {
   const isShowConfigBadge = !config?.action.fastInject;
   const policyMode = policies?.isBlacklistMode ? 'blacklist' : 'whitelist';
 
-  // Treat the extension as disabled until the required host permission is confirmed.
-  const isExtensionEnabled = hasAllUrlsPermission === true && config?.enable === true;
-
   useEffect(() => {
     loadStorage();
   }, [])
 
-  // A required host permission can still be withheld by browser site-access
-  // settings. Check it whenever the popup opens.
-  useEffect(() => {
-    void chrome.permissions.contains({ origins: ['<all_urls>'] })
-      .then(setHasAllUrlsPermission)
-      .catch((e) => {
-        setHasAllUrlsPermission(false)
-      })
+  const {
+    value: isAllUrls,
+    refresh: reIsAllUrls,
+    isPending: isChecking,
+  } = useAsyncValue(async () => {
+    return chrome.permissions
+      .contains({ origins: ['<all_urls>'] })
+      .catch(() => false)
   }, [])
+
+  const {
+    api: requestAllUrls,
+    isPending: isRequesting,
+  } = useAsyncApi(async () => {
+    if (!config) return Promise.reject()
+    return chrome.permissions
+      .request({ origins: ['<all_urls>'] })
+      .finally(() => reIsAllUrls())
+  }, [config, version])
 
   // Do not leave the extension logically enabled while it cannot access sites.
   useEffect(() => {
-    if (hasAllUrlsPermission !== false || !config?.enable) return;
-    config.enable = false
-    saveConfig()
-  }, [hasAllUrlsPermission, config?.enable, saveConfig])
-
-  const switchEnable = () => {
-    if (!config || hasAllUrlsPermission === null || requestingAllUrls) return;
-
-    // With permission available, the existing switch behaves as before.
-    if (hasAllUrlsPermission) {
-      config.enable = !config.enable
+    if (isAllUrls === false && config?.enable) {
+      config.enable = false
       saveConfig()
-      return
     }
+  }, [isAllUrls, config])
 
-    // Missing host permission: request it directly from this button click,
-    // before awaiting anything, to preserve the browser's user gesture.
-    let request: Promise<boolean>
-    try {
-      request = chrome.permissions.request({ origins: ['<all_urls>'] })
-    } catch (e) {
-      messageApi.error(t('tip.permission.all-sites-denied'))
-      return
-    }
-
-    setRequestingAllUrls(true)
-    void request
-      .then(async () => {
-        const hasAccess = await chrome.permissions.contains({ origins: ['<all_urls>'] })
-        setHasAllUrlsPermission(hasAccess)
-
-        if (hasAccess) {
-          config.enable = true
-          saveConfig()
-        } else {
-          config.enable = false
-          saveConfig()
-          messageApi.warning(t('tip.permission.all-sites-denied'))
-        }
-      })
-      .catch((e) => {
-        setHasAllUrlsPermission(false)
-        config.enable = false
-        saveConfig()
+  const switchEnable = async () => {
+    if (!config || isAllUrls == null || isRequesting) return;
+    if (!isAllUrls) {
+      if (!await requestAllUrls()) {
         messageApi.error(t('tip.permission.all-sites-denied'))
-      })
-      .finally(() => setRequestingAllUrls(false))
+        return
+      }
+    }
+    config.enable = !config.enable
+    saveConfig()
   }
 
   useEffect(() => {
@@ -198,6 +173,8 @@ function Application() {
     ].map((item, index) => ({ ...item, key: String(index) }))
   }, [i18n.language, tab, isShowConfigBadge])
 
+  const isEnabled = config?.enable === true;
+
   return (
     <Layout className="overflow-y-auto no-scrollbar p-2 w-80 flex flex-col">
       {contextHolder}
@@ -242,17 +219,17 @@ function Application() {
         {/* 插件开关 - 固定宽度 */}
         <section className="shrink-0 flex flex-col items-center gap-1">
           <Button
-            type={isExtensionEnabled ? 'primary' : 'default'}
+            type={isEnabled ? 'primary' : 'default'}
             className="font-bold truncate w-20"
-            title={isExtensionEnabled ? t('g.enabled') : t('g.disabled')}
-            disabled={!config || hasAllUrlsPermission === null || requestingAllUrls}
-            loading={requestingAllUrls}
+            title={isEnabled ? t('g.enabled') : t('g.disabled')}
+            disabled={!config}
+            loading={isRequesting || isChecking}
             onClick={switchEnable}>
             <span className="truncate">
-              {isExtensionEnabled ? t('g.enabled') : t('g.disabled')}
+              {isEnabled ? t('g.enabled') : t('g.disabled')}
             </span>
           </Button>
-          <Typography.Text className="text-[13px]">{isExtensionEnabled ? t('e.enabled') : t('e.disabled')}</Typography.Text>
+          <Typography.Text className="text-[13px]">{isEnabled ? t('e.enabled') : t('e.disabled')}</Typography.Text>
         </section>
       </section>
 
