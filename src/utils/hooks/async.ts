@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import type { DependencyList, Dispatch, SetStateAction } from "react"
 import { debounce, sharedAsync } from "../timer"
 
@@ -11,16 +11,19 @@ export const useDebounceCallback = function <T extends (...args: any) => any>(ca
   return useCallback(debounce(callback, wait), deps ?? [])
 }
 
-export const useAsyncApi = <R, E = unknown>(
-  func: () => Promise<R>,
+export const useAsyncApi = <A extends unknown[], R, E = unknown>(
+  func: (...args: A) => Promise<R>,
   deps: React.DependencyList
 ) => {
   const [isPending, setIsPending] = useState(false)
   const [error, setError] = useState<E>()
 
-  const api = useCallback(sharedAsync(async () => {
+  const funcRef = useRef(func)
+  funcRef.current = func
+
+  const api = useCallback(sharedAsync(async (...args: A) => {
     setIsPending(true)
-    return func()
+    return funcRef.current(...args)
       .catch(setError)
       .finally(() => setIsPending(false))
   }), deps);
@@ -36,9 +39,12 @@ export const useAsyncValue = <R, E = unknown>(
   const [isPending, setIsPending] = useState(true)
   const [error, setError] = useState<E>()
 
+  const funcRef = useRef(func)
+  funcRef.current = func
+
   const refresh = useCallback(sharedAsync(() => {
     setIsPending(true);
-    return func()
+    return funcRef.current()
       .then(setValue)
       .catch(setError)
       .finally(() => setIsPending(false));
@@ -49,4 +55,25 @@ export const useAsyncValue = <R, E = unknown>(
   }, [refresh])
 
   return { value, setValue, isPending, error, refresh }
+}
+
+export const useAsyncEffect = (
+  func: () => Promise<any>,
+  deps: React.DependencyList
+) => {
+  const [isPending, setIsPending] = useState(true)
+
+  const funcRef = useRef(func)
+  funcRef.current = func
+
+  const refresh = useCallback(sharedAsync(() => {
+    setIsPending(true);
+    return funcRef.current().finally(() => setIsPending(false));
+  }), deps)
+
+  useEffect(() => {
+    refresh();
+  }, [refresh])
+
+  return { isPending, refresh }
 }
