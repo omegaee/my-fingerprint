@@ -52,6 +52,10 @@ const args = _args;
     }
 
     if (window.top === window) {
+      // A repeated injection must not replace the existing state or reinstall hooks.
+      const existing = (window as any)[WIN_KEY] as WindowStorage | undefined;
+      if (existing?.hooked) return;
+
       const data: WindowStorage = {
         url: location.href,
         host: location.hostname,
