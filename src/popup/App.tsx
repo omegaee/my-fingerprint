@@ -183,10 +183,10 @@ function Application() {
         <Typography.Text className="relative flex justify-center text-xl font-black">
           My Fingerprint
         </Typography.Text>
-        <Badge dot={hasNewVersion} offset={[-2, 2]} style={{ width: '8px', height: '8px' }} className="absolute left-0 top-0 cursor-pointer">
+        <Badge dot={hasNewVersion} offset={[-2, 2]} style={{ width: '8px', height: '8px' }} className="absolute start-0 top-0 cursor-pointer">
           <GithubOutlined className="text-lg" onClick={() => window.open(hasNewVersion ? 'https://github.com/omegaee/my-fingerprint/releases' : 'https://github.com/omegaee/my-fingerprint')} />
         </Badge>
-        <Typography.Text className="absolute right-0 bottom-0 text-xs font-mono font-bold">v{manifest.version}</Typography.Text>
+        <Typography.Text className="absolute end-0 bottom-0 text-xs font-mono font-bold">v{manifest.version}</Typography.Text>
       </section>
 
       <Divider style={{ margin: '8px 0' }} />

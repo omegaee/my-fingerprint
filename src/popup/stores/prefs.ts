@@ -44,9 +44,19 @@ export const usePrefsStore = create<State & Actions>()(
         return 'zh-CN';
       } else if (lang?.startsWith('ko')) {
         return 'ko-KR';
+      } else if (lang?.startsWith('ar')) {
+        return 'ar-EG';
       } else {
         return 'en-US';
       }
+    }
+
+    /**
+     * 同步页面语言与文字方向
+     */
+    const applyLanguage = (lang: string) => {
+      document.documentElement.lang = lang
+      document.documentElement.dir = lang === 'ar-EG' ? 'rtl' : 'ltr'
     }
 
     const darkTheme: ThemeConfig = {
@@ -101,11 +111,14 @@ export const usePrefsStore = create<State & Actions>()(
       },
 
       initLanguage: () => {
-        i18n.changeLanguage(getLanguage(get().language))
+        const lang = getLanguage(get().language)
+        i18n.changeLanguage(lang)
+        applyLanguage(lang)
       },
       setLanguage: (language: string) => {
         const lang = getLanguage(language)
         i18n.changeLanguage(lang)
+        applyLanguage(lang)
         set({ language: lang })
       },
     }

@@ -30,7 +30,7 @@ export const FpNoticeItem = ({ title, count, isRoot }: FpNoticeItemProps) => {
     <div className="py-[2px] flex justify-between items-center font-bold">
       <div>{label}</div>
       <Tag
-        className="mr-0 text-[14px]"
+        className="me-0 text-[14px]"
         color={KeyColors[title]}>
         x {count}
       </Tag>
@@ -38,6 +38,6 @@ export const FpNoticeItem = ({ title, count, isRoot }: FpNoticeItemProps) => {
     :
     <div className="flex justify-between items-center font-bold">
       <div>{label}</div>
-      <div className="mr-2">x {count}</div>
+      <div className="me-2">x {count}</div>
     </div>
 }

@@ -59,12 +59,12 @@ const FontInfo = () => {
     <div className="flex items-center justify-between gap-2">
       <div>
         <span>{t('label.font.supported')}</span>
-        <span><Tag className="mx-0 ml-1">{supportedFonts?.length ?? '--'}</Tag></span>
+        <span><Tag className="mx-0 ms-1">{supportedFonts?.length ?? '--'}</Tag></span>
       </div>
 
       {isCustom && <div>
         <span>{t('label.font.allow-block')}</span>
-        <span><Tag className="mx-0 ml-1">{allowSize} / {blockSize}</Tag></span>
+        <span><Tag className="mx-0 ms-1">{allowSize} / {blockSize}</Tag></span>
       </div>}
     </div>
   )
