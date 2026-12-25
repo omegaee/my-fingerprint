@@ -156,6 +156,7 @@ This module provides flexible options for customizing fingerprint protection beh
 - [browserscan.net](https://www.browserscan.net/)
 - [yalala.com](https://www.yalala.com/)
 - [uutool.cn](https://uutool.cn/browser/)
+- [alexi.sh fingerprint test](https://alexi.sh/tools/browser-fingerprint-test)
 
 ## 🛠️ Development <a id="development"></a>
 
