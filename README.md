@@ -159,6 +159,7 @@
 - [browserscan.net](https://www.browserscan.net/)
 - [yalala.com](https://www.yalala.com/)
 - [uutool.cn](https://uutool.cn/browser/)
+- [alexi.sh 浏览器指纹测试](https://alexi.sh/tools/browser-fingerprint-test)
 
 ## 🛠️ 开发 <a id="development"></a>
 
