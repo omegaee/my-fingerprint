@@ -13,24 +13,43 @@ type OptionType = (string & {}) | HookType
 
 const fetchGPUInfo = sharedAsync(LocalApi.gpuInfo)
 
+/**
+ * 读取本机 GPU 信息；WebGL 不可用或读取异常时安全回退为空对象，并及时释放上下文
+ */
+const detectGPUInfo = (): GpuInfo => {
+  let gl: WebGLRenderingContext | WebGL2RenderingContext | null = null
+  try {
+    const cvs = document.createElement('canvas')
+    gl = cvs.getContext("webgl2") ?? cvs.getContext("webgl")
+    if (!gl) return {}
+    const ex = gl.getExtension('WEBGL_debug_renderer_info')
+    if (!ex) return {}
+    return {
+      vendor: gl.getParameter(ex.UNMASKED_VENDOR_WEBGL) ?? undefined,
+      renderer: gl.getParameter(ex.UNMASKED_RENDERER_WEBGL) ?? undefined,
+    }
+  } catch (e) {
+    console.warn(e)
+    return {}
+  } finally {
+    try {
+      gl?.getExtension('WEBGL_lose_context')?.loseContext()
+    } catch { }
+  }
+}
+
 const GPUInfoConfigItem = ({ }: {}) => {
   const { t, i18n, asLang } = useI18n()
   const [isOpen, setIsOpen] = useState(false)
   const [localPreset, setLocalPreset] = useState<GpuInfoOption[]>([])
+  const [gpuInfo, setGpuInfo] = useState<GpuInfo>({})
 
   const { mode, value: modeValue = {}, setType, setValue } = useHookMode()
 
-  const gpuInfo = useMemo<GpuInfo>(() => {
-    const cvs = document.createElement('canvas')
-    const gl = cvs.getContext("webgl2") ?? cvs.getContext("webgl")
-    if (!gl) return {};
-    const ex = gl.getExtension('WEBGL_debug_renderer_info')
-    if (!ex) return {};
-    return {
-      vendor: gl.getParameter(ex.UNMASKED_VENDOR_WEBGL),
-      renderer: gl.getParameter(ex.UNMASKED_RENDERER_WEBGL),
-    }
-  }, [])
+  useEffect(() => {
+    if (mode?.type !== HookType.value) return;
+    setGpuInfo(detectGPUInfo())
+  }, [mode?.type])
 
   useEffect(() => {
     if (!isOpen || localPreset.length != 0) return;
@@ -73,7 +92,7 @@ const GPUInfoConfigItem = ({ }: {}) => {
     if (v === HookType.default) {
       setType(HookType.default)
     } else if (v === HookType.value) {
-      setValue({ ...gpuInfo })
+      setValue({ ...detectGPUInfo() })
     } else {
       const preset = localPreset?.find(item => item.key === v);
       if (preset) {
@@ -89,13 +108,13 @@ const GPUInfoConfigItem = ({ }: {}) => {
       onOpenChange={setIsOpen}
       className={dotStyles.base}
       options={options}
-      value={modeValue.key || mode.type}
+      value={modeValue?.key || mode?.type}
       onChange={onChange}
     />
     <HookModeCustom>
       <Form.Item label={t('item.label.glVendor')}>
         <Input
-          value={modeValue.vendor ?? gpuInfo.vendor}
+          value={modeValue?.vendor ?? gpuInfo.vendor}
           onChange={({ target }) => setValue({
             ...modeValue,
             key: undefined,
@@ -105,7 +124,7 @@ const GPUInfoConfigItem = ({ }: {}) => {
       </Form.Item>
       <Form.Item label={t('item.label.glRenderer')}>
         <Input
-          value={modeValue.renderer ?? gpuInfo.renderer}
+          value={modeValue?.renderer ?? gpuInfo.renderer}
           onChange={({ target }) => setValue({
             ...modeValue,
             key: undefined,

@@ -27,7 +27,8 @@ export const WeakFpConfigGroup = memo(() => {
   const fp = config?.fp
 
   const browserInfo = useMemo(() => getBrowserInfo(navigator.userAgent), [])
-  const defaultLanguages = navigator.languages.join(',')
+  const defaultLanguageList = navigator.languages?.length ? navigator.languages : (navigator.language ? [navigator.language] : [])
+  const defaultLanguages = defaultLanguageList.join(',')
 
   return fp ? <div key={String(!!config)}>
     {/* timezone */}
@@ -40,14 +41,14 @@ export const WeakFpConfigGroup = memo(() => {
     {/* languages */}
     <HookModeProvider obj={fp.navigator} name='languages'>
       <HookModeCard color='success' isDescArray>
-        <HookModeSelector types={valueTypes} defaultValue={navigator.languages} />
+        <HookModeSelector types={valueTypes} defaultValue={defaultLanguageList} />
         <HookModeCustom>{({ value, setValue }) => (
           <Input
             placeholder={defaultLanguages}
             value={value?.join?.(',') ?? defaultLanguages}
             onChange={({ target }) => {
               const list = target.value.split(',').map(v => v.trim()).filter((v) => !!v)
-              setValue(list.length ? list : navigator.languages)
+              setValue(list.length ? list : defaultLanguageList)
             }}
           />
         )}</HookModeCustom>
@@ -80,7 +81,7 @@ export const WeakFpConfigGroup = memo(() => {
         <HookModeCustom>{({ value, setValue }) => <>
           <Form.Item label='width'>
             <Input
-              value={value.width ?? screen.width}
+              value={value?.width ?? screen.width}
               onChange={({ target }) => setValue({
                 ...value,
                 width: target.value ? parseInt(target.value) : undefined,
@@ -89,7 +90,7 @@ export const WeakFpConfigGroup = memo(() => {
           </Form.Item>
           <Form.Item label='height'>
             <Input
-              value={value.height ?? screen.height}
+              value={value?.height ?? screen.height}
               onChange={({ target }) => setValue({
                 ...value,
                 height: target.value ? parseInt(target.value) : undefined,
@@ -110,7 +111,7 @@ export const WeakFpConfigGroup = memo(() => {
         <HookModeCustom>{({ value, setValue }) => <>
           <Form.Item label='colorDepth'>
             <Input
-              value={value.colorDepth ?? screen.colorDepth}
+              value={value?.colorDepth ?? screen.colorDepth}
               onChange={({ target }) => setValue({
                 ...value,
                 colorDepth: target.value ? parseInt(target.value) : undefined,
@@ -119,7 +120,7 @@ export const WeakFpConfigGroup = memo(() => {
           </Form.Item>
           <Form.Item label='pixelDepth'>
             <Input
-              value={value.pixelDepth ?? screen.pixelDepth}
+              value={value?.pixelDepth ?? screen.pixelDepth}
               onChange={({ target }) => setValue({
                 ...value,
                 pixelDepth: target.value ? parseInt(target.value) : undefined,

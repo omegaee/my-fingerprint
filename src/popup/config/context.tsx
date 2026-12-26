@@ -22,18 +22,21 @@ export const {
   return {
     version,
     name,
-    mode: (obj as any)[name] as HookMode,
-    value: (obj as any)[name]?.value,
+    mode: (obj as any)?.[name] as HookMode | undefined,
+    value: (obj as any)?.[name]?.value,
     update,
     setMode: (v: HookMode) => {
+      if (!obj) return;
       (obj as any)[name] = v;
       update();
     },
     setType: (v: HookType) => {
+      if (!obj) return;
       (obj as any)[name] = { type: v, value: undefined };
       update();
     },
     setValue: (v: any) => {
+      if (!obj) return;
       (obj as any)[name] = { type: HookType.value, value: v };
       update();
     }

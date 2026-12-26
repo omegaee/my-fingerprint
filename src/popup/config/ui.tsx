@@ -58,7 +58,7 @@ export const HookModeSelector = ({ types, defaultValue, className }: {
   return <Select<HookType>
     className={cn(dotStyles.base, className)}
     options={options}
-    value={mode.type}
+    value={mode?.type ?? HookType.default}
     onChange={(t) => {
       if (t === HookType.value) {
         setValue(defaultValue)
@@ -76,7 +76,7 @@ export const HookModeCustom = ({ children }: {
   children?: React.ReactNode | ((ctx: ReturnType<typeof useHookMode>) => React.ReactNode)
 }) => {
   const ctx = useHookMode()
-  return ctx.mode.type === HookType.value && (typeof children === 'function' ? children(ctx) : children);
+  return ctx.mode?.type === HookType.value && (typeof children === 'function' ? children(ctx) : children);
 }
 
 /**
@@ -96,7 +96,7 @@ export const HookModeCard = ({ axis = 'y', color = 'base', tags, isDescArray, ch
 
   return <Item
     label={t('item.title.' + name)}
-    className={mode.type === HookType.default ? '' : dotStyles[color]}
+    className={mode?.type === HookType.default ? '' : dotStyles[color]}
     endContent={<TipIcon.Question content={
       <ConfigDesc
         tags={tags}

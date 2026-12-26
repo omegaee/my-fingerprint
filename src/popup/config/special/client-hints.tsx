@@ -165,7 +165,7 @@ const ClientHintsConfigItem = ({ }: {}) => {
       onOpenChange={setIsOpen}
       className={dotStyles.base}
       options={options}
-      value={modeValue.key || mode.type}
+      value={modeValue?.key || mode?.type}
       onChange={onChange}
     />
     <HookModeCustom>

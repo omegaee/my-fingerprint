@@ -62,7 +62,7 @@ const TimeZoneConfigItem = ({ }: {}) => {
       setIsZoneInvalid(!validateTimeZone(modeValue.zone))
     }
     if (modeValue?.locales) {
-      setIsLocalesInvalid(!modeValue.locales.every(validateLocale))
+      setIsLocalesInvalid(!Array.isArray(modeValue.locales) || !modeValue.locales.every(validateLocale))
     }
   }, [version])
 
@@ -126,7 +126,7 @@ const TimeZoneConfigItem = ({ }: {}) => {
     }
   }
 
-  const currentOption = modeValue.key || mode.type;
+  const currentOption = modeValue?.key || mode?.type;
 
   return <>
     <Select<OptionType>
@@ -142,7 +142,7 @@ const TimeZoneConfigItem = ({ }: {}) => {
         <Input
           status={isZoneInvalid ? 'error' : undefined}
           placeholder={currentTz.zone}
-          value={modeValue.zone ?? currentTz.zone}
+          value={modeValue?.zone ?? currentTz.zone}
           onChange={({ target }) => setValue({
             ...modeValue,
             key: undefined,
@@ -155,7 +155,7 @@ const TimeZoneConfigItem = ({ }: {}) => {
         <Input
           status={isLocalesInvalid ? 'error' : undefined}
           placeholder={defaultLocales}
-          defaultValue={modeValue.locales?.join?.(', ') ?? defaultLocales}
+          defaultValue={modeValue?.locales?.join?.(', ') ?? defaultLocales}
           onChange={({ target }) => setValue({
             ...modeValue,
             key: undefined,
